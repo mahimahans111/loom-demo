@@ -10,8 +10,11 @@ export default function CartDrawer({ cart, onClose, onRemove, onUpdateQty, onChe
   const handleCheckout = async () => {
     if (loading) return
     setLoading(true)
-    await onCheckout()
-    setLoading(false)
+    try {
+      await onCheckout()
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (

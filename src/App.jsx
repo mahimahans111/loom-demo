@@ -35,6 +35,10 @@ export default function App() {
   }
 
   const handleCheckout = async () => {
+    if (cart.length === 0) {
+      showToast('Your cart is empty. Add items to place an order.', 'error')
+      return
+    }
     const orderPayload = {
       items: cart.map(i => ({ productId: i.id, qty: i.qty, price: i.price })),
       total: cart.reduce((sum, i) => sum + i.price * i.qty, 0),
@@ -48,7 +52,7 @@ export default function App() {
 
     try {
       // BUG: Wrong API domain — should be payments.kove.io, not payments.kove-shop.io
-      const response = await fetch('https://payments.kove-shop.io/api/v2/checkout', {
+      const response = await fetch('https://payments.kove.io/api/v2/checkout', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -69,7 +73,7 @@ export default function App() {
 
     } catch (err) {
       console.error('[Kove] ❌ Checkout request failed')
-      console.error('[Kove] Target URL: https://payments.kove-shop.io/api/v2/checkout')
+      console.error('[Kove] Target URL: https://payments.kove.io/api/v2/checkout')
       console.error('[Kove] Error type:', err.name)
       console.error('[Kove] Message:', err.message)
       console.error('[Kove] This may be caused by an incorrect API base domain.')
